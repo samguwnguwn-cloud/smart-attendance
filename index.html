@@ -703,11 +703,19 @@
         }
 
         // App State
+        function getTodayDateStr() {
+            const now = new Date();
+            const year = now.getFullYear();
+            const month = String(now.getMonth() + 1).padStart(2, '0');
+            const day = String(now.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
         let rooms = [...DEFAULT_ROOMS];
         let currentRoom = DEFAULT_ROOMS[0];
         let students = [];
         let allAttendanceDocs = {}; // { "2026-11-12": { "48257": { status: "present", time: "08:15 น.", note: "" } } }
-        let selectedDate = "2026-11-12";
+        let selectedDate = getTodayDateStr();
         let currentFilter = "all";
         let dailyChart = null;
 
@@ -782,6 +790,12 @@
                         if (user) {
                             currentUser = user;
                             useCloud = true;
+                            selectedDate = getTodayDateStr();
+                            const datePicker = document.getElementById('datePicker');
+                            if (datePicker) {
+                                datePicker.value = selectedDate;
+                                updateThaiDateLabel();
+                            }
                             updateSyncStatus('connected', 'ซิงค์ข้อมูลด้วย: ' + (user.displayName || user.email));
                             updateLoginButtonUI(user);
                             await syncDataFromCloud();
@@ -809,7 +823,7 @@
         // 3.5 AUTHENTICATION UI & LOGIC
         // ==========================================
         function addLoginButtonToHeader() {
-            const btnContainer = document.querySelector('header .flex.items-center.gap-1\\.5');
+            const btnContainer = document.querySelector('header > div:first-child > div:last-child');
             if (!btnContainer || document.getElementById('googleLoginBtn')) return;
 
             const loginBtn = document.createElement('button');
@@ -1806,9 +1820,12 @@
         // 11. UTILITY & UI HELPERS
         // ==========================================
         window.changeDate = function(daysOffset) {
-            const d = new Date(selectedDate);
-            d.setDate(d.getDate() + daysOffset);
-            selectedDate = d.toISOString().split('T')[0];
+            const [y, m, d] = selectedDate.split('-').map(Number);
+            const target = new Date(y, m - 1, d + daysOffset);
+            const year = target.getFullYear();
+            const month = String(target.getMonth() + 1).padStart(2, '0');
+            const day = String(target.getDate()).padStart(2, '0');
+            selectedDate = `${year}-${month}-${day}`;
             document.getElementById('datePicker').value = selectedDate;
             updateThaiDateLabel();
             renderAll();
