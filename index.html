@@ -78,144 +78,148 @@
 <body class="bg-slate-100 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen transition-colors duration-200">
 
     <!-- Main App Wrapper (Centered Mobile-First Container) -->
-    <div class="max-w-2xl mx-auto min-h-screen bg-slate-50 dark:bg-slate-900 shadow-xl flex flex-col relative pb-24">
+    <div class="max-w-2xl mx-auto min-h-screen bg-slate-50 dark:bg-slate-900 shadow-xl flex flex-col relative pb-16">
         
         <!-- Top Sticky Header -->
-        <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-4 py-3 space-y-2.5">
+        <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 px-3 py-2 space-y-1.5">
             <!-- Row 1: App Brand & Global Tools -->
             <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
-                        <i data-lucide="user-check" class="w-5 h-5"></i>
+                <div class="flex items-center gap-2 min-w-0">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shadow-sm shadow-indigo-500/20 shrink-0">
+                        <i data-lucide="user-check" class="w-4 h-4"></i>
                     </div>
-                    <div>
-                        <h1 class="font-bold text-base sm:text-lg leading-tight text-slate-900 dark:text-white">Smart Attendance</h1>
-                        <p class="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
-                            <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-emerald-500 inline-block"></span>
-                            <span id="syncStatusText">พร้อมใช้งาน</span>
+                    <div class="min-w-0">
+                        <h1 class="font-bold text-sm sm:text-base leading-tight text-slate-900 dark:text-white truncate">Smart Attendance</h1>
+                        <p class="text-[11px] text-slate-500 dark:text-slate-400 flex items-center gap-1 leading-tight">
+                            <span id="syncStatusDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500 inline-block shrink-0"></span>
+                            <span id="syncStatusText" class="truncate">พร้อมใช้งาน</span>
                         </p>
                     </div>
                 </div>
 
-                <div class="flex items-center gap-1.5">
+                <div id="headerToolbar" class="flex items-center gap-1 shrink-0">
                     <!-- Excel Menu Button -->
-                    <button onclick="openExcelModal()" class="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition" title="นำเข้า/ส่งออก Excel และจัดการข้อมูล">
-                        <i data-lucide="file-spreadsheet" class="w-5 h-5"></i>
+                    <button onclick="openExcelModal()" class="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-900/60 transition" title="นำเข้า/ส่งออก Excel และจัดการข้อมูล">
+                        <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>
                     </button>
                     <!-- Add Student Button -->
-                    <button onclick="openStudentFormModal()" class="p-2.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition" title="เพิ่มนักเรียนในห้องนี้">
-                        <i data-lucide="user-plus" class="w-5 h-5"></i>
+                    <button onclick="openStudentFormModal()" class="p-2 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition" title="เพิ่มนักเรียนในห้องนี้">
+                        <i data-lucide="user-plus" class="w-4 h-4"></i>
+                    </button>
+                    <!-- Google Login / Profile Button -->
+                    <button id="googleLoginBtn" onclick="toggleLogin()" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center justify-center" title="เข้าสู่ระบบ / ออกจากระบบ">
+                        <i data-lucide="log-in" class="w-4 h-4"></i>
                     </button>
                     <!-- Dark Mode Toggle -->
-                    <button onclick="toggleDarkMode()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="สลับโหมดสี">
-                        <i data-lucide="moon" class="w-5 h-5 hidden dark:block"></i>
-                        <i data-lucide="sun" class="w-5 h-5 block dark:hidden"></i>
+                    <button onclick="toggleDarkMode()" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="สลับโหมดสี">
+                        <i data-lucide="moon" class="w-4 h-4 hidden dark:block"></i>
+                        <i data-lucide="sun" class="w-4 h-4 block dark:hidden"></i>
                     </button>
                 </div>
             </div>
 
             <!-- Row 2: Multi-Room Selector Bar -->
-            <div class="flex items-center gap-2">
-                <div class="relative flex-1">
-                    <div class="absolute left-3 top-1/2 -translate-y-1/2 text-indigo-600 dark:text-indigo-400 pointer-events-none flex items-center">
-                        <i data-lucide="school" class="w-4 h-4"></i>
+            <div class="flex items-center gap-1.5">
+                <div class="relative flex-1 min-w-0">
+                    <div class="absolute left-2.5 top-1/2 -translate-y-1/2 text-indigo-600 dark:text-indigo-400 pointer-events-none flex items-center">
+                        <i data-lucide="school" class="w-3.5 h-3.5"></i>
                     </div>
                     <select id="roomSelector" onchange="handleRoomChange(this.value)" 
-                        class="w-full pl-9 pr-8 py-2 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/60 text-indigo-950 dark:text-indigo-100 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 appearance-none cursor-pointer transition">
+                        class="w-full pl-8 pr-7 py-1.5 rounded-lg bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200/80 dark:border-indigo-800/60 text-indigo-950 dark:text-indigo-100 font-bold text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 appearance-none cursor-pointer transition truncate">
                         <!-- Options rendered via JS -->
                     </select>
-                    <div class="absolute right-3 top-1/2 -translate-y-1/2 text-indigo-600 dark:text-indigo-400 pointer-events-none">
-                        <i data-lucide="chevrons-up-down" class="w-4 h-4"></i>
+                    <div class="absolute right-2 top-1/2 -translate-y-1/2 text-indigo-600 dark:text-indigo-400 pointer-events-none">
+                        <i data-lucide="chevrons-up-down" class="w-3.5 h-3.5"></i>
                     </div>
                 </div>
-                <button onclick="openRoomModal()" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs sm:text-sm font-semibold shadow-sm flex items-center gap-1 whitespace-nowrap transition" title="จัดการหรือเพิ่มห้องเรียนใหม่">
-                    <i data-lucide="folder-plus" class="w-4 h-4"></i>
+                <button onclick="openRoomModal()" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 active:scale-95 text-white text-xs font-semibold shadow-sm flex items-center gap-1 whitespace-nowrap transition" title="จัดการหรือเพิ่มห้องเรียนใหม่">
+                    <i data-lucide="folder-plus" class="w-3.5 h-3.5"></i>
                     <span>+ ห้องเรียน</span>
                 </button>
             </div>
 
             <!-- Row 3: Date Selector Bar -->
-            <div class="flex items-center justify-between bg-slate-100 dark:bg-slate-800/80 p-1 rounded-xl border border-slate-200/70 dark:border-slate-700/70">
-                <button onclick="changeDate(-1)" class="p-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition" title="วันก่อนหน้า">
-                    <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            <div class="flex items-center justify-between bg-slate-100 dark:bg-slate-800/80 p-0.5 rounded-lg border border-slate-200/70 dark:border-slate-700/70">
+                <button onclick="changeDate(-1)" class="p-1 rounded-md hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition" title="วันก่อนหน้า">
+                    <i data-lucide="chevron-left" class="w-4 h-4"></i>
                 </button>
                 
-                <div class="flex items-center gap-2">
-                    <i data-lucide="calendar" class="w-4 h-4 text-indigo-600 dark:text-indigo-400"></i>
-                    <input type="date" id="datePicker" class="bg-transparent font-semibold text-sm text-slate-800 dark:text-white focus:outline-none cursor-pointer">
-                    <span id="thaiDateLabel" class="text-xs font-medium px-2 py-0.5 rounded-md bg-white dark:bg-slate-700 text-indigo-700 dark:text-indigo-300 shadow-xs"></span>
+                <div class="flex items-center gap-1.5">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400"></i>
+                    <input type="date" id="datePicker" class="bg-transparent font-semibold text-xs sm:text-sm text-slate-800 dark:text-white focus:outline-none cursor-pointer">
+                    <span id="thaiDateLabel" class="text-[11px] font-medium px-1.5 py-0.5 rounded bg-white dark:bg-slate-700 text-indigo-700 dark:text-indigo-300 shadow-xs whitespace-nowrap"></span>
                 </div>
 
-                <button onclick="changeDate(1)" class="p-1.5 rounded-lg hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition" title="วันถัดไป">
-                    <i data-lucide="chevron-right" class="w-5 h-5"></i>
+                <button onclick="changeDate(1)" class="p-1 rounded-md hover:bg-white dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 transition" title="วันถัดไป">
+                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
                 </button>
             </div>
         </header>
 
         <!-- Main Content -->
-        <main class="flex-1 p-4 space-y-4">
+        <main class="flex-1 p-2.5 sm:p-3.5 space-y-2.5">
             
             <!-- Dashboard Summary Card -->
-            <section class="bg-white dark:bg-slate-800 rounded-2xl p-4 shadow-sm border border-slate-200/80 dark:border-slate-700/80">
-                <div class="flex items-center justify-between mb-3">
-                    <h2 class="text-sm font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5">
-                        <i data-lucide="pie-chart" class="w-4 h-4 text-indigo-500"></i>
-                        <span>สรุปภาพรวม: <span id="dashboardRoomTitle" class="text-indigo-600 dark:text-indigo-400">ห้องหลัก (ม.6/1)</span></span>
+            <section class="bg-white dark:bg-slate-800 rounded-xl p-3 shadow-sm border border-slate-200/80 dark:border-slate-700/80">
+                <div class="flex items-center justify-between mb-2">
+                    <h2 class="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 flex items-center gap-1.5 truncate">
+                        <i data-lucide="pie-chart" class="w-3.5 h-3.5 text-indigo-500 shrink-0"></i>
+                        <span class="truncate">สรุปภาพรวม: <span id="dashboardRoomTitle" class="text-indigo-600 dark:text-indigo-400">ห้องหลัก (ม.6/1)</span></span>
                     </h2>
-                    <span id="attendanceRateBadge" class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300">
+                    <span id="attendanceRateBadge" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 shrink-0">
                         เข้าเรียน 0%
                     </span>
                 </div>
 
-                <div class="grid grid-cols-12 gap-4 items-center">
+                <div class="grid grid-cols-12 gap-2.5 items-center">
                     <!-- Doughnut Chart -->
-                    <div class="col-span-5 sm:col-span-4 relative h-28 flex items-center justify-center">
+                    <div class="col-span-4 relative h-24 flex items-center justify-center">
                         <canvas id="dailyChart"></canvas>
                         <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
-                            <span id="totalStudentsCount" class="text-xl font-bold text-slate-800 dark:text-white">34</span>
-                            <span class="text-[11px] text-slate-400">คน</span>
+                            <span id="totalStudentsCount" class="text-lg font-bold text-slate-800 dark:text-white leading-none">0</span>
+                            <span class="text-[10px] text-slate-400 mt-0.5">คน</span>
                         </div>
                     </div>
 
                     <!-- Status Counters Grid -->
-                    <div class="col-span-7 sm:col-span-8 grid grid-cols-2 gap-2">
-                        <div onclick="setFilter('present')" class="cursor-pointer p-2.5 rounded-xl bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-800/50 flex items-center justify-between hover:opacity-80 transition">
+                    <div class="col-span-8 grid grid-cols-2 gap-1.5">
+                        <div onclick="setFilter('present')" class="cursor-pointer px-2.5 py-1.5 rounded-lg bg-emerald-50/80 dark:bg-emerald-950/40 border border-emerald-200/60 dark:border-emerald-800/50 flex items-center justify-between hover:opacity-80 transition">
                             <div>
-                                <p class="text-xs text-emerald-600 dark:text-emerald-400 font-medium">มาเรียน</p>
-                                <p id="countPresent" class="text-lg font-bold text-emerald-700 dark:text-emerald-300">0</p>
+                                <p class="text-[11px] text-emerald-600 dark:text-emerald-400 font-medium leading-tight">มาเรียน</p>
+                                <p id="countPresent" class="text-base font-bold text-emerald-700 dark:text-emerald-300 leading-tight">0</p>
                             </div>
-                            <div class="w-8 h-8 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
-                                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                            <div class="w-7 h-7 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
                             </div>
                         </div>
 
-                        <div onclick="setFilter('late')" class="cursor-pointer p-2.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200/60 dark:border-amber-800/50 flex items-center justify-between hover:opacity-80 transition">
+                        <div onclick="setFilter('late')" class="cursor-pointer px-2.5 py-1.5 rounded-lg bg-amber-50/80 dark:bg-amber-950/40 border border-amber-200/60 dark:border-amber-800/50 flex items-center justify-between hover:opacity-80 transition">
                             <div>
-                                <p class="text-xs text-amber-600 dark:text-amber-400 font-medium">มาสาย</p>
-                                <p id="countLate" class="text-lg font-bold text-amber-700 dark:text-amber-300">0</p>
+                                <p class="text-[11px] text-amber-600 dark:text-amber-400 font-medium leading-tight">มาสาย</p>
+                                <p id="countLate" class="text-base font-bold text-amber-700 dark:text-amber-300 leading-tight">0</p>
                             </div>
-                            <div class="w-8 h-8 rounded-lg bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center">
-                                <i data-lucide="clock" class="w-4 h-4"></i>
+                            <div class="w-7 h-7 rounded-md bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                                <i data-lucide="clock" class="w-3.5 h-3.5"></i>
                             </div>
                         </div>
 
-                        <div onclick="setFilter('leave')" class="cursor-pointer p-2.5 rounded-xl bg-sky-50/80 dark:bg-sky-950/40 border border-sky-200/60 dark:border-sky-800/50 flex items-center justify-between hover:opacity-80 transition">
+                        <div onclick="setFilter('leave')" class="cursor-pointer px-2.5 py-1.5 rounded-lg bg-sky-50/80 dark:bg-sky-950/40 border border-sky-200/60 dark:border-sky-800/50 flex items-center justify-between hover:opacity-80 transition">
                             <div>
-                                <p class="text-xs text-sky-600 dark:text-sky-400 font-medium">ลา</p>
-                                <p id="countLeave" class="text-lg font-bold text-sky-700 dark:text-sky-300">0</p>
+                                <p class="text-[11px] text-sky-600 dark:text-sky-400 font-medium leading-tight">ลา</p>
+                                <p id="countLeave" class="text-base font-bold text-sky-700 dark:text-sky-300 leading-tight">0</p>
                             </div>
-                            <div class="w-8 h-8 rounded-lg bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center">
-                                <i data-lucide="file-text" class="w-4 h-4"></i>
+                            <div class="w-7 h-7 rounded-md bg-sky-500/15 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+                                <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
                             </div>
                         </div>
 
-                        <div onclick="setFilter('absent')" class="cursor-pointer p-2.5 rounded-xl bg-rose-50/80 dark:bg-rose-950/40 border border-rose-200/60 dark:border-rose-800/50 flex items-center justify-between hover:opacity-80 transition">
+                        <div onclick="setFilter('absent')" class="cursor-pointer px-2.5 py-1.5 rounded-lg bg-rose-50/80 dark:bg-rose-950/40 border border-rose-200/60 dark:border-rose-800/50 flex items-center justify-between hover:opacity-80 transition">
                             <div>
-                                <p class="text-xs text-rose-600 dark:text-rose-400 font-medium">ขาดเรียน</p>
-                                <p id="countAbsent" class="text-lg font-bold text-rose-700 dark:text-rose-300">0</p>
+                                <p class="text-[11px] text-rose-600 dark:text-rose-400 font-medium leading-tight">ขาดเรียน</p>
+                                <p id="countAbsent" class="text-base font-bold text-rose-700 dark:text-rose-300 leading-tight">0</p>
                             </div>
-                            <div class="w-8 h-8 rounded-lg bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center">
-                                <i data-lucide="x-circle" class="w-4 h-4"></i>
+                            <div class="w-7 h-7 rounded-md bg-rose-500/15 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+                                <i data-lucide="x-circle" class="w-3.5 h-3.5"></i>
                             </div>
                         </div>
                     </div>
@@ -223,59 +227,59 @@
             </section>
 
             <!-- Search & Quick Action Toolbar -->
-            <section class="space-y-2.5">
-                <div class="flex gap-2">
+            <section class="space-y-1.5">
+                <div class="flex gap-1.5">
                     <div class="relative flex-1">
-                        <i data-lucide="search" class="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400"></i>
+                        <i data-lucide="search" class="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400"></i>
                         <input type="text" id="searchInput" oninput="renderStudentList()" placeholder="ค้นหาชื่อ, ชื่อเล่น, เลขที่, รหัส..." 
-                            class="w-full pl-10 pr-8 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
-                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
-                            <i data-lucide="x" class="w-4 h-4"></i>
+                            class="w-full pl-8 pr-7 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 transition">
+                        <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600">
+                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
                         </button>
                     </div>
-                    <button onclick="uncheckAll()" class="px-3 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 active:scale-95 text-slate-700 dark:text-slate-200 text-xs sm:text-sm font-semibold flex items-center gap-1.5 whitespace-nowrap transition" title="ล้างค่าให้เป็น 'ยังไม่เช็ค' ทั้งหมด">
-                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    <button onclick="uncheckAll()" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 active:scale-95 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center gap-1 whitespace-nowrap transition" title="ล้างค่าให้เป็น 'ยังไม่เช็ค' ทั้งหมด">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
                         <span class="hidden sm:inline">รีเซ็ต</span>
                     </button>
-                    <button onclick="markAllPresent()" class="px-3.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs sm:text-sm font-semibold shadow-sm shadow-emerald-600/20 flex items-center gap-1.5 whitespace-nowrap transition">
-                        <i data-lucide="check-check" class="w-4 h-4"></i>
+                    <button onclick="markAllPresent()" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white text-xs font-semibold shadow-sm shadow-emerald-600/20 flex items-center gap-1 whitespace-nowrap transition">
+                        <i data-lucide="check-check" class="w-3.5 h-3.5"></i>
                         <span>มาทั้งหมด</span>
                     </button>
                 </div>
 
                 <!-- Filter Pills -->
-                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 no-scrollbar">
-                    <button onclick="setFilter('all')" id="filter-all" class="filter-tab px-3 py-1 rounded-full text-xs font-medium bg-indigo-600 text-white whitespace-nowrap transition">
-                        ทั้งหมด (<span id="tabCountAll">34</span>)
+                <div class="flex items-center gap-1 overflow-x-auto pb-0.5 no-scrollbar">
+                    <button onclick="setFilter('all')" id="filter-all" class="filter-tab px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-indigo-600 text-white whitespace-nowrap transition">
+                        ทั้งหมด (<span id="tabCountAll">0</span>)
                     </button>
-                    <button onclick="setFilter('unchecked')" id="filter-unchecked" class="filter-tab px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 whitespace-nowrap transition">
+                    <button onclick="setFilter('unchecked')" id="filter-unchecked" class="filter-tab px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 whitespace-nowrap transition">
                         ยังไม่เช็ค (<span id="tabCountUnchecked">0</span>)
                     </button>
-                    <button onclick="setFilter('present')" id="filter-present" class="filter-tab px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 whitespace-nowrap transition">
+                    <button onclick="setFilter('present')" id="filter-present" class="filter-tab px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 whitespace-nowrap transition">
                         มาเรียน
                     </button>
-                    <button onclick="setFilter('late')" id="filter-late" class="filter-tab px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 whitespace-nowrap transition">
+                    <button onclick="setFilter('late')" id="filter-late" class="filter-tab px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 whitespace-nowrap transition">
                         สาย
                     </button>
-                    <button onclick="setFilter('leave')" id="filter-leave" class="filter-tab px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 whitespace-nowrap transition">
+                    <button onclick="setFilter('leave')" id="filter-leave" class="filter-tab px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 whitespace-nowrap transition">
                         ลา
                     </button>
-                    <button onclick="setFilter('absent')" id="filter-absent" class="filter-tab px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 whitespace-nowrap transition">
+                    <button onclick="setFilter('absent')" id="filter-absent" class="filter-tab px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 whitespace-nowrap transition">
                         ขาดเรียน
                     </button>
                 </div>
             </section>
 
             <!-- Hint Banner -->
-            <div class="bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50 rounded-xl px-3 py-2 flex items-center justify-between text-xs text-indigo-700 dark:text-indigo-300">
+            <div class="bg-indigo-50/70 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/50 rounded-lg px-2.5 py-1.5 flex items-center justify-between text-[11px] text-indigo-700 dark:text-indigo-300">
                 <span class="flex items-center gap-1.5">
-                    <i data-lucide="sparkles" class="w-4 h-4 shrink-0"></i>
-                    <span>แตะปุ่มสถานะเพื่อเปลี่ยน หรือแตะที่ชื่อนักเรียนเพื่อดูปฏิทินสถิติรายบุคคล</span>
+                    <i data-lucide="sparkles" class="w-3.5 h-3.5 shrink-0"></i>
+                    <span>แตะปุ่มสถานะเพื่อเช็คชื่อ หรือแตะชื่อ/ประวัติเพื่อดูปฏิทินรายบุคคล</span>
                 </span>
             </div>
 
             <!-- Student Cards List -->
-            <section id="studentListContainer" class="space-y-2.5">
+            <section id="studentListContainer" class="space-y-1.5">
                 <!-- Cards rendered via JS -->
             </section>
 
@@ -759,8 +763,8 @@
                 req.onerror = e => reject(e);
                 req.onsuccess = e => { localDB = e.target.result; resolve(); };
                 req.onupgradeneeded = e => {
-                    const db = e.target.result;
-                    if (!db.objectStoreNames.contains('appData')) db.createObjectStore('appData');
+                    const idb = e.target.result;
+                    if (!idb.objectStoreNames.contains('appData')) idb.createObjectStore('appData');
                 };
             });
         }
@@ -789,6 +793,13 @@
             } catch(e) { console.error('IndexedDB Load Error', e); return null; }
         }
 
+        // Helper: ปลอดภัยต่อการเรียกสร้างไอคอน Lucide
+        function safeCreateIcons() {
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons();
+            }
+        }
+
         // App State
         function getTodayDateStr() {
             const now = new Date();
@@ -800,7 +811,7 @@
 
         let rooms = [...DEFAULT_ROOMS];
         let currentRoom = DEFAULT_ROOMS[0];
-        let students = [];
+        let students = DEFAULT_STUDENTS.map(s => ({ ...s, id: makeStudentDocId(s.room, s.code) }));
         let allAttendanceDocs = {};
         let selectedDate = getTodayDateStr();
         let currentFilter = "all";
@@ -845,7 +856,7 @@
         // 3. INITIALIZATION
         // ==========================================
         async function initApp() {
-            lucide.createIcons();
+            safeCreateIcons();
             
             // Setup Date Picker
             const datePicker = document.getElementById('datePicker');
@@ -859,8 +870,9 @@
                 }
             });
 
-            // Initialize Chart
+            // Initialize Chart & Initial Render ทันทีเพื่อให้หน้าจอพร้อมใช้งานไม่ว่างเปล่า
             initDoughnutChart();
+            renderAll();
 
             // Connect Firebase if available
             if (firebaseConfig) {
@@ -870,17 +882,14 @@
                     provider = new GoogleAuthProvider();
                     db = getFirestore(app);
 
-                    // Add Login Button dynamically to header if not exist
-                    addLoginButtonToHeader();
-
                     onAuthStateChanged(auth, async (user) => {
                         if (user) {
                             currentUser = user;
                             useCloud = true;
                             selectedDate = getTodayDateStr();
-                            const datePicker = document.getElementById('datePicker');
-                            if (datePicker) {
-                                datePicker.value = selectedDate;
+                            const picker = document.getElementById('datePicker');
+                            if (picker) {
+                                picker.value = selectedDate;
                                 updateThaiDateLabel();
                             }
                             updateSyncStatus('connected', 'ซิงค์ข้อมูลด้วย: ' + (user.displayName || user.email));
@@ -909,23 +918,12 @@
         // ==========================================
         // 3.5 AUTHENTICATION UI & LOGIC
         // ==========================================
-        function addLoginButtonToHeader() {
-            const btnContainer = document.querySelector('header > div:first-child > div:last-child');
-            if (!btnContainer || document.getElementById('googleLoginBtn')) return;
-
-            const loginBtn = document.createElement('button');
-            loginBtn.id = 'googleLoginBtn';
-            loginBtn.onclick = toggleLogin;
-            loginBtn.className = 'p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition flex items-center justify-center';
-            loginBtn.title = 'เข้าสู่ระบบ / ออกจากระบบ';
-            
-            // Insert before Dark Mode Toggle
-            btnContainer.insertBefore(loginBtn, btnContainer.lastElementChild);
-        }
-
         window.toggleLogin = async function() {
+            if (!auth || !provider) {
+                showToast("ไม่สามารถเชื่อมต่อระบบเข้าสู่ระบบได้ในขณะนี้");
+                return;
+            }
             if (currentUser) {
-                // Logout
                 try {
                     await auth.signOut();
                     showToast("ออกจากระบบแล้ว");
@@ -935,7 +933,6 @@
                     showToast("เกิดข้อผิดพลาดในการออกจากระบบ");
                 }
             } else {
-                // Login
                 try {
                     updateSyncStatus('syncing', 'กำลังเข้าสู่ระบบ...');
                     await signInWithPopup(auth, provider);
@@ -946,7 +943,7 @@
                     showToast("การเข้าสู่ระบบถูกยกเลิกหรือมีข้อผิดพลาด");
                 }
             }
-        }
+        };
 
         function updateLoginButtonUI(user) {
             const btn = document.getElementById('googleLoginBtn');
@@ -954,17 +951,19 @@
             
             if (user) {
                 const initial = user.displayName ? user.displayName.charAt(0).toUpperCase() : 'U';
-                btn.innerHTML = `<div class="w-5 h-5 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[10px] font-bold">${initial}</div>`;
+                btn.innerHTML = `<div class="w-4 h-4 rounded-full bg-indigo-600 text-white flex items-center justify-center text-[9px] font-bold">${escapeHtml(initial)}</div>`;
                 btn.classList.add('bg-indigo-50', 'dark:bg-indigo-900/30', 'border', 'border-indigo-200', 'dark:border-indigo-800');
+                btn.title = `บัญชี: ${user.displayName || user.email} (คลิกเพื่อออกจากระบบ)`;
             } else {
-                btn.innerHTML = `<i data-lucide="log-in" class="w-5 h-5"></i>`;
+                btn.innerHTML = `<i data-lucide="log-in" class="w-4 h-4"></i>`;
                 btn.classList.remove('bg-indigo-50', 'dark:bg-indigo-900/30', 'border', 'border-indigo-200', 'dark:border-indigo-800');
-                lucide.createIcons();
+                btn.title = 'เข้าสู่ระบบด้วย Google';
+                safeCreateIcons();
             }
         }
 
         async function initOfflineMode() {
-            updateSyncStatus('offline', 'พร้อมใช้งาน (ข้อมูลบันทึกในเบราว์เซอร์)');
+            updateSyncStatus('offline', 'ไม่ได้เข้าสู่ระบบ (บันทึกในเครื่อง)');
             try {
                 const savedRooms = await loadFromLocalDB('rooms');
                 if (savedRooms && Array.isArray(savedRooms) && savedRooms.length > 0) rooms = savedRooms;
@@ -982,16 +981,17 @@
                 rooms = [...DEFAULT_ROOMS];
                 students = DEFAULT_STUDENTS.map(s => ({ ...s, id: makeStudentDocId(s.room, s.code) }));
             }
-            renderRoomSelector();
             renderAll();
         }
 
         function updateSyncStatus(state, text) {
             const dot = document.getElementById('syncStatusDot');
             const label = document.getElementById('syncStatusText');
-            label.innerText = text;
-            dot.className = 'w-2 h-2 rounded-full inline-block ' + 
-                (state === 'connected' ? 'bg-emerald-500' : state === 'syncing' ? 'bg-amber-400 animate-pulse' : 'bg-indigo-500');
+            if (label) label.innerText = text;
+            if (dot) {
+                dot.className = 'w-2 h-2 rounded-full inline-block shrink-0 ' + 
+                    (state === 'connected' ? 'bg-emerald-500' : state === 'syncing' ? 'bg-amber-400 animate-pulse' : 'bg-indigo-500');
+            }
         }
 
         // ==========================================
@@ -1003,14 +1003,12 @@
             const roomsDocRef = doc(db, 'artifacts', appId, 'users', currentUser.uid, 'settings', 'roomsConfig');
             
             try {
-                // 1. ดึงข้อมูลการตั้งค่าห้องเรียนทั้งหมดมาเก็บไว้ก่อนเป็นอันดับแรก
                 const roomDocSnap = await getDoc(roomsDocRef);
                 const hasInitialized = roomDocSnap.exists();
 
                 if (hasInitialized && Array.isArray(roomDocSnap.data().list) && roomDocSnap.data().list.length > 0) {
                     rooms = roomDocSnap.data().list;
                 } else {
-                    // 2. เริ่มต้นข้อมูลครั้งแรก (กรณีผู้ใช้ใหม่ที่ยังไม่มีการตั้งค่าห้องเลย)
                     rooms = [...DEFAULT_ROOMS];
                     const batch = writeBatch(db);
                     batch.set(roomsDocRef, { list: rooms });
@@ -1024,12 +1022,10 @@
 
                 if (!rooms.includes(currentRoom)) currentRoom = rooms[0];
 
-                // 3. เริ่มดักจับการเปลี่ยนแปลง
                 onSnapshot(roomsDocRef, (docSnap) => {
                     if (docSnap.exists() && Array.isArray(docSnap.data().list) && docSnap.data().list.length > 0) {
                         rooms = docSnap.data().list;
                         if (!rooms.includes(currentRoom)) currentRoom = rooms[0];
-                        renderRoomSelector();
                         renderAll();
                     }
                 }, (err) => console.error("Rooms snapshot error:", err));
@@ -1047,7 +1043,6 @@
                     });
                     if (roomsChanged) saveRoomsList();
                     
-                    renderRoomSelector();
                     renderAll();
                 }, (err) => console.error("Students snapshot error:", err));
 
@@ -1104,23 +1099,24 @@
 
         function renderRoomSelector() {
             const selector = document.getElementById('roomSelector');
+            if (!selector) return;
             selector.innerHTML = rooms.map(r => {
                 const count = students.filter(s => s.room === r).length;
                 return `<option value="${escapeHtml(r)}" ${r === currentRoom ? 'selected' : ''}>ห้อง: ${escapeHtml(r)} (${count} คน)</option>`;
             }).join('');
-            document.getElementById('dashboardRoomTitle').innerText = currentRoom;
+            const titleEl = document.getElementById('dashboardRoomTitle');
+            if (titleEl) titleEl.innerText = currentRoom;
         }
 
         window.handleRoomChange = function(newRoom) {
             currentRoom = newRoom;
-            document.getElementById('dashboardRoomTitle').innerText = currentRoom;
             renderAll();
         };
 
         window.openRoomModal = function() {
             renderRoomListInModal();
             document.getElementById('roomModal').classList.remove('hidden');
-            lucide.createIcons();
+            safeCreateIcons();
         };
 
         function renderRoomListInModal() {
@@ -1130,9 +1126,10 @@
             container.innerHTML = rooms.map(r => {
                 const count = students.filter(s => s.room === r).length;
                 const isCurrent = r === currentRoom;
+                const safeArg = escapeHtml(r).replace(/'/g, "\\'");
                 return `
                 <div class="flex items-center justify-between p-3 rounded-xl border ${isCurrent ? 'bg-indigo-50/70 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800' : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200/70 dark:border-slate-700/70'}">
-                    <div onclick="selectRoomFromModal('${escapeHtml(r)}')" class="flex-1 cursor-pointer">
+                    <div onclick="selectRoomFromModal('${safeArg}')" class="flex-1 cursor-pointer">
                         <div class="flex items-center gap-2">
                             <span class="font-bold text-sm text-slate-900 dark:text-white">${escapeHtml(r)}</span>
                             ${isCurrent ? '<span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-600 text-white font-semibold">กำลังใช้งาน</span>' : ''}
@@ -1140,19 +1137,18 @@
                         <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">จำนวนนักเรียน ${count} คน</p>
                     </div>
                     ${rooms.length > 1 ? `
-                        <button onclick="deleteRoom('${escapeHtml(r)}')" class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/60 transition" title="ลบห้องเรียน">
+                        <button onclick="deleteRoom('${safeArg}')" class="p-2 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/60 transition" title="ลบห้องเรียน">
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                         </button>
                     ` : ''}
                 </div>
                 `;
             }).join('');
-            lucide.createIcons();
+            safeCreateIcons();
         }
 
         window.selectRoomFromModal = function(roomName) {
             currentRoom = roomName;
-            renderRoomSelector();
             renderAll();
             closeModal('roomModal');
         };
@@ -1172,7 +1168,6 @@
             currentRoom = roomName;
             input.value = '';
 
-            renderRoomSelector();
             renderRoomListInModal();
             renderAll();
             showToast(`สร้างห้อง "${roomName}" เรียบร้อย`);
@@ -1190,7 +1185,6 @@
             const removedStudents = students.filter(s => s.room === roomName);
             students = students.filter(s => s.room !== roomName);
 
-            renderRoomSelector();
             renderRoomListInModal();
             renderAll();
             showToast(`ลบห้อง "${roomName}" แล้ว`);
@@ -1211,7 +1205,7 @@
         };
 
         // ==========================================
-        // 6. ATTENDANCE ACTIONS (ONE-CLICK, TIMESTAMP, NOTE)
+        // 6. ATTENDANCE ACTIONS
         // ==========================================
         function getCurrentTimeStr() {
             const now = new Date();
@@ -1246,18 +1240,6 @@
             };
 
             renderAll();
-            saveDayAttendance(selectedDate, allAttendanceDocs[selectedDate]);
-        };
-
-        window.updateStudentNote = function(studentId, noteValue) {
-            if (!allAttendanceDocs[selectedDate]) allAttendanceDocs[selectedDate] = {};
-            const currentRec = allAttendanceDocs[selectedDate][studentId] || { status: 'unchecked', time: '', note: '' };
-            
-            allAttendanceDocs[selectedDate][studentId] = {
-                ...currentRec,
-                note: noteValue.trim()
-            };
-
             saveDayAttendance(selectedDate, allAttendanceDocs[selectedDate]);
         };
 
@@ -1331,32 +1313,38 @@
         }
 
         function initDoughnutChart() {
-            const ctx = document.getElementById('dailyChart').getContext('2d');
-            dailyChart = new Chart(ctx, {
-                type: 'doughnut',
-                data: {
-                    labels: ['มาเรียน', 'สาย', 'ลา', 'ขาดเรียน', 'ยังไม่เช็ค'],
-                    datasets: [{
-                        data: [0, 0, 0, 0, 34],
-                        backgroundColor: ['#10b981', '#f59e0b', '#0ea5e9', '#f43f5e', '#cbd5e1'],
-                        borderWidth: 0,
-                        hoverOffset: 2
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    cutout: '74%',
-                    plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                            callbacks: {
-                                label: (ctx) => ` ${ctx.label}: ${ctx.raw} คน`
+            try {
+                const canvas = document.getElementById('dailyChart');
+                if (!canvas || typeof Chart === 'undefined') return;
+                const ctx = canvas.getContext('2d');
+                dailyChart = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['มาเรียน', 'สาย', 'ลา', 'ขาดเรียน', 'ยังไม่เช็ค'],
+                        datasets: [{
+                            data: [0, 0, 0, 0, 34],
+                            backgroundColor: ['#10b981', '#f59e0b', '#0ea5e9', '#f43f5e', '#cbd5e1'],
+                            borderWidth: 0,
+                            hoverOffset: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        cutout: '74%',
+                        plugins: {
+                            legend: { display: false },
+                            tooltip: {
+                                callbacks: {
+                                    label: (ctx) => ` ${ctx.label}: ${ctx.raw} คน`
+                                }
                             }
                         }
                     }
-                }
-            });
+                });
+            } catch (err) {
+                console.error("Chart init error:", err);
+            }
         }
 
         function updateDashboardMetrics() {
@@ -1395,11 +1383,11 @@
         window.setFilter = function(filterKey) {
             currentFilter = filterKey;
             document.querySelectorAll('.filter-tab').forEach(btn => {
-                btn.className = 'filter-tab px-3 py-1 rounded-full text-xs font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 whitespace-nowrap transition';
+                btn.className = 'filter-tab px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 whitespace-nowrap transition';
             });
             const activeBtn = document.getElementById(`filter-${filterKey}`);
             if (activeBtn) {
-                activeBtn.className = 'filter-tab px-3 py-1 rounded-full text-xs font-medium bg-indigo-600 text-white whitespace-nowrap transition shadow-sm';
+                activeBtn.className = 'filter-tab px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-indigo-600 text-white whitespace-nowrap transition shadow-sm';
             }
             renderStudentList();
         };
@@ -1411,6 +1399,8 @@
 
         window.renderStudentList = function() {
             const container = document.getElementById('studentListContainer');
+            if (!container) return;
+
             const query = document.getElementById('searchInput').value.trim().toLowerCase();
             const clearBtn = document.getElementById('clearSearchBtn');
             
@@ -1419,6 +1409,11 @@
 
             const roomStudents = getRoomStudents(currentRoom);
             const dayRecords = allAttendanceDocs[selectedDate] || {};
+
+            // เตรียมรายการวันที่ย้อนหลังก่อนวันที่เลือกปัจจุบัน เรียงจากใหม่ไปเก่า เพื่อดึงประวัติ 3 ครั้งล่าสุดได้รวดเร็ว
+            const priorDatesDesc = Object.keys(allAttendanceDocs)
+                .filter(d => d < selectedDate)
+                .sort((a, b) => b.localeCompare(a));
 
             if (roomStudents.length === 0) {
                 container.innerHTML = `
@@ -1440,7 +1435,7 @@
                         </div>
                     </div>
                 `;
-                lucide.createIcons();
+                safeCreateIcons();
                 return;
             }
 
@@ -1449,9 +1444,9 @@
                 if (currentFilter !== 'all' && st !== currentFilter) return false;
 
                 if (query) {
-                    const matchName = stu.fullName.toLowerCase().includes(query);
+                    const matchName = (stu.fullName || '').toLowerCase().includes(query);
                     const matchNick = (stu.nickname || '').toLowerCase().includes(query);
-                    const matchCode = String(stu.code).toLowerCase().includes(query);
+                    const matchCode = String(stu.code || '').toLowerCase().includes(query);
                     const matchNum = String(stu.number) === query;
                     return matchName || matchNick || matchCode || matchNum;
                 }
@@ -1467,35 +1462,66 @@
                 return;
             }
 
+            const HISTORY_BADGE_STYLE = {
+                present: 'bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border-emerald-200/80 dark:border-emerald-800/60',
+                late: 'bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border-amber-200/80 dark:border-amber-800/60',
+                leave: 'bg-sky-50 dark:bg-sky-950/50 text-sky-700 dark:text-sky-300 border-sky-200/80 dark:border-sky-800/60',
+                absent: 'bg-rose-50 dark:bg-rose-950/50 text-rose-700 dark:text-rose-300 border-rose-200/80 dark:border-rose-800/60 font-bold'
+            };
+
             container.innerHTML = filtered.map(stu => {
                 const rec = dayRecords[stu.id] || { status: 'unchecked', time: '', note: '' };
                 const meta = STATUS_META[rec.status] || STATUS_META.unchecked;
                 const numPadded = String(stu.number).padStart(2, '0');
                 const hasNickname = stu.nickname && stu.nickname.trim() !== '' && stu.nickname.trim() !== '-';
 
+                // ดึงประวัติการเช็คชื่อย้อนหลังไม่เกิน 3 ครั้งล่าสุด (ก่อนวันที่เลือกปัจจุบัน)
+                const recentHistory = [];
+                for (let i = 0; i < priorDatesDesc.length && recentHistory.length < 3; i++) {
+                    const dStr = priorDatesDesc[i];
+                    const histRec = allAttendanceDocs[dStr]?.[stu.id];
+                    if (histRec && histRec.status && histRec.status !== 'unchecked') {
+                        recentHistory.push({ date: dStr, status: histRec.status, note: histRec.note || '' });
+                    }
+                }
+                // เรียงจากเก่าไปใหม่ (ซ้ายไปขวา) เพื่อให้อ่านลำดับเวลาได้ง่าย
+                recentHistory.reverse();
+
+                const historyBadgesHTML = recentHistory.length > 0
+                    ? recentHistory.map(h => {
+                        const [, mStr, dStr] = h.date.split('-');
+                        const shortDate = `${parseInt(dStr, 10)}/${parseInt(mStr, 10)}`;
+                        const statusShort = STATUS_META[h.status]?.short || '-';
+                        const statusFull = STATUS_META[h.status]?.label || '';
+                        const badgeStyle = HISTORY_BADGE_STYLE[h.status] || 'bg-slate-100 text-slate-600 border-slate-200';
+                        const tooltip = `${formatThaiDate(h.date)}: ${statusFull}${h.note ? ' (' + h.note + ')' : ''}`;
+                        return `<span title="${escapeHtml(tooltip)}" class="px-1.5 py-0.5 rounded border text-[10px] leading-none whitespace-nowrap tracking-tight ${badgeStyle}">${shortDate} ${statusShort}</span>`;
+                    }).join('')
+                    : `<span class="text-[10px] text-slate-400 dark:text-slate-500 whitespace-nowrap">ยังไม่มีประวัติ</span>`;
+
                 const nameBlockHTML = hasNickname ? `
                     <div class="flex items-center gap-1.5">
-                        <span class="font-bold text-base sm:text-[17px] text-slate-900 dark:text-white truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">
+                        <span class="font-bold text-sm sm:text-[15px] leading-snug text-slate-900 dark:text-white truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">
                             ${escapeHtml(stu.nickname)}
                         </span>
-                        <span class="text-[11px] text-slate-400 font-mono shrink-0">#${escapeHtml(stu.code)}</span>
+                        <span class="text-[10px] text-slate-400 font-mono shrink-0">#${escapeHtml(stu.code)}</span>
                     </div>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 truncate">${escapeHtml(stu.fullName)}</p>
+                    <p class="text-[11px] leading-tight text-slate-500 dark:text-slate-400 truncate">${escapeHtml(stu.fullName)}</p>
                 ` : `
                     <div class="flex items-center gap-1.5">
-                        <span class="font-bold text-base sm:text-[17px] text-indigo-950 dark:text-indigo-200 truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">
+                        <span class="font-bold text-sm sm:text-[15px] leading-snug text-indigo-950 dark:text-indigo-200 truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">
                             ${escapeHtml(stu.fullName)}
                         </span>
                     </div>
-                    <p class="text-[11px] text-slate-400 font-mono">รหัสประจำตัว #${escapeHtml(stu.code)}</p>
+                    <p class="text-[10px] leading-tight text-slate-400 font-mono">รหัส #${escapeHtml(stu.code)}</p>
                 `;
 
                 return `
-                <div class="student-card bg-white dark:bg-slate-800 rounded-2xl p-3.5 shadow-sm border ${meta.cardBorder}">
+                <div class="student-card bg-white dark:bg-slate-800 rounded-xl px-2.5 py-2 shadow-xs border ${meta.cardBorder}">
                     <div class="flex items-center justify-between gap-2">
                         <!-- Student Info (Click to open Analytics Modal) -->
-                        <div onclick="openProfileModal('${stu.id}')" class="flex items-center gap-3 flex-1 min-w-0 cursor-pointer group">
-                            <div class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-700/80 text-slate-700 dark:text-slate-200 font-bold text-sm flex items-center justify-center shrink-0 group-hover:bg-indigo-600 group-hover:text-white transition">
+                        <div onclick="openProfileModal('${stu.id}')" class="flex items-center gap-2.5 flex-1 min-w-0 cursor-pointer group">
+                            <div class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-slate-700/80 text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center shrink-0 group-hover:bg-indigo-600 group-hover:text-white transition">
                                 ${numPadded}
                             </div>
                             <div class="min-w-0 flex-1">
@@ -1505,32 +1531,31 @@
 
                         <!-- One-Click Cycle Status Pill -->
                         <div class="flex flex-col items-end shrink-0">
-                            <button onclick="cycleStudentStatus('${stu.id}')" class="status-pill px-3.5 py-1.5 rounded-xl border text-xs font-bold flex items-center gap-1.5 ${meta.badgeClass}">
+                            <button onclick="cycleStudentStatus('${stu.id}')" class="status-pill px-2.5 py-1 rounded-lg border text-[11px] font-bold flex items-center gap-1 ${meta.badgeClass}">
                                 <span>${meta.label}</span>
-                                <i data-lucide="refresh-cw" class="w-3 h-3 opacity-75"></i>
+                                <i data-lucide="refresh-cw" class="w-2.5 h-2.5 opacity-75"></i>
                             </button>
-                            ${rec.time ? `<span class="text-[10px] text-slate-400 mt-1 flex items-center gap-0.5"><i data-lucide="clock" class="w-2.5 h-2.5"></i> ${rec.time}</span>` : ''}
+                            ${rec.time ? `<span class="text-[9px] text-slate-400 mt-0.5 flex items-center gap-0.5 leading-none"><i data-lucide="clock" class="w-2.5 h-2.5"></i> ${escapeHtml(rec.time)}</span>` : ''}
                         </div>
                     </div>
 
-                    <!-- Quick Direct Status Selector & Note Input -->
-                    <div class="mt-3 pt-2.5 border-t border-slate-100 dark:border-slate-700/60 flex items-center gap-2">
-                        <div class="flex items-center gap-1 shrink-0">
-                            <button onclick="setStudentStatus('${stu.id}', 'present')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${rec.status === 'present' ? 'bg-emerald-500 text-white shadow-xs' : 'bg-slate-100/70 dark:bg-slate-700/50 text-slate-500 dark:text-slate-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40'}">มา</button>
-                            <button onclick="setStudentStatus('${stu.id}', 'absent')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${rec.status === 'absent' ? 'bg-rose-500 text-white shadow-xs' : 'bg-slate-100/70 dark:bg-slate-700/50 text-slate-500 dark:text-slate-400 hover:bg-rose-50 dark:hover:bg-rose-950/40'}">ขาด</button>
-                            <button onclick="setStudentStatus('${stu.id}', 'late')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${rec.status === 'late' ? 'bg-amber-500 text-white shadow-xs' : 'bg-slate-100/70 dark:bg-slate-700/50 text-slate-500 dark:text-slate-400 hover:bg-amber-50 dark:hover:bg-amber-950/40'}">สาย</button>
-                            <button onclick="setStudentStatus('${stu.id}', 'leave')" class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition ${rec.status === 'leave' ? 'bg-sky-500 text-white shadow-xs' : 'bg-slate-100/70 dark:bg-slate-700/50 text-slate-500 dark:text-slate-400 hover:bg-sky-50 dark:hover:bg-sky-950/40'}">ลา</button>
+                    <!-- Recent 3 History (Left) & Quick Direct Status Selector (Right) -->
+                    <div class="mt-2 pt-1.5 border-t border-slate-100 dark:border-slate-700/60 flex items-center justify-between gap-1.5">
+                        <div onclick="openProfileModal('${stu.id}')" class="flex items-center justify-start gap-1 flex-1 min-w-0 overflow-x-auto no-scrollbar cursor-pointer" title="แตะเพื่อดูปฏิทินสถิติทั้งหมด">
+                            ${historyBadgesHTML}
                         </div>
-                        <div class="relative flex-1">
-                            <input type="text" value="${escapeHtml(rec.note || '')}" onchange="updateStudentNote('${stu.id}', this.value)" placeholder="หมายเหตุ..." 
-                                class="w-full px-2.5 py-1 rounded-lg bg-slate-50 dark:bg-slate-900/60 border border-slate-200/70 dark:border-slate-700/70 text-xs text-slate-700 dark:text-slate-300 placeholder-slate-400 focus:outline-none focus:border-indigo-400">
+                        <div class="flex items-center gap-1 shrink-0">
+                            <button onclick="setStudentStatus('${stu.id}', 'present')" class="px-2 py-0.5 rounded-md text-[11px] font-bold transition ${rec.status === 'present' ? 'bg-emerald-500 text-white shadow-xs' : 'bg-slate-100/80 dark:bg-slate-700/50 text-slate-500 dark:text-slate-400 hover:bg-emerald-50 dark:hover:bg-emerald-950/40'}">มา</button>
+                            <button onclick="setStudentStatus('${stu.id}', 'absent')" class="px-2 py-0.5 rounded-md text-[11px] font-bold transition ${rec.status === 'absent' ? 'bg-rose-500 text-white shadow-xs' : 'bg-slate-100/80 dark:bg-slate-700/50 text-slate-500 dark:text-slate-400 hover:bg-rose-50 dark:hover:bg-rose-950/40'}">ขาด</button>
+                            <button onclick="setStudentStatus('${stu.id}', 'late')" class="px-2 py-0.5 rounded-md text-[11px] font-bold transition ${rec.status === 'late' ? 'bg-amber-500 text-white shadow-xs' : 'bg-slate-100/80 dark:bg-slate-700/50 text-slate-500 dark:text-slate-400 hover:bg-amber-50 dark:hover:bg-amber-950/40'}">สาย</button>
+                            <button onclick="setStudentStatus('${stu.id}', 'leave')" class="px-2 py-0.5 rounded-md text-[11px] font-bold transition ${rec.status === 'leave' ? 'bg-sky-500 text-white shadow-xs' : 'bg-slate-100/80 dark:bg-slate-700/50 text-slate-500 dark:text-slate-400 hover:bg-sky-50 dark:hover:bg-sky-950/40'}">ลา</button>
                         </div>
                     </div>
                 </div>
                 `;
             }).join('');
 
-            lucide.createIcons();
+            safeCreateIcons();
         };
 
         // ==========================================
@@ -1614,7 +1639,7 @@
 
             renderStudentMonthlyCalendar(studentId, profileCalendarYear, profileCalendarMonth);
             document.getElementById('profileModal').classList.remove('hidden');
-            lucide.createIcons();
+            safeCreateIcons();
         };
 
         function populateProfileYearSelect(activeYear) {
@@ -1624,7 +1649,6 @@
             const currentYear = new Date().getFullYear();
             const yearsSet = new Set([activeYear, currentYear]);
 
-            // รวบรวมปีที่มีข้อมูลบันทึกไว้ในระบบ
             Object.keys(allAttendanceDocs).forEach(dateKey => {
                 const y = parseInt(dateKey.split('-')[0], 10);
                 if (!isNaN(y)) yearsSet.add(y);
@@ -1671,7 +1695,6 @@
             if (monthSelect) monthSelect.value = String(month);
             populateProfileYearSelect(year);
 
-            // แสดงปุ่ม "กลับเดือนปัจจุบัน" เมื่อเลื่อนไปดูเดือนอื่น
             const [refY, refM] = selectedDate.split('-').map(Number);
             const resetBtn = document.getElementById('resetCalendarMonthBtn');
             if (resetBtn) {
@@ -1716,7 +1739,6 @@
 
             grid.innerHTML = html;
 
-            // อัปเดตยอดสรุปเฉพาะเดือนที่กำลังเปิดดู
             document.getElementById('calMonthPresent').innerText = monthlyCounts.present;
             document.getElementById('calMonthLate').innerText = monthlyCounts.late;
             document.getElementById('calMonthLeave').innerText = monthlyCounts.leave;
@@ -1754,13 +1776,14 @@
             }
 
             document.getElementById('studentFormModal').classList.remove('hidden');
+            safeCreateIcons();
         };
 
         window.saveStudentForm = async function(e) {
             e.preventDefault();
             const existingId = document.getElementById('editStudentId').value;
             const room = document.getElementById('inputRoom').value;
-            const number = parseInt(document.getElementById('inputNumber').value);
+            const number = parseInt(document.getElementById('inputNumber').value, 10);
             const code = document.getElementById('inputCode').value.trim();
             const nickname = document.getElementById('inputNickname').value.trim();
             const fullName = document.getElementById('inputFullName').value.trim();
@@ -1815,7 +1838,6 @@
                 .filter(dateStr => {
                     if (monthPrefix && !dateStr.startsWith(monthPrefix)) return false;
                     const dayMap = allAttendanceDocs[dateStr] || {};
-                    // แสดงเฉพาะวันที่มีการเช็คชื่อนักเรียนในห้องนี้อย่างน้อย 1 คน
                     return roomStudents.some(stu => {
                         const st = dayMap[stu.id]?.status;
                         return st && st !== 'unchecked';
@@ -1832,7 +1854,6 @@
         }
 
         function makeUniqueSheetName(rawName, usedNames) {
-            // ลบอักขระต้องห้ามของชื่อแท็บ Excel (\ / ? * [ ] :) และจำกัดไม่เกิน 31 ตัวอักษร
             let cleaned = String(rawName || 'ห้องเรียน')
                 .replace(/[\\\/\?\*\[\]:]/g, '-')
                 .trim();
@@ -1849,11 +1870,6 @@
             return candidate;
         }
 
-        /**
-         * สร้าง Worksheet พร้อมตกแต่งสไตล์และไฮไลต์ตัวแดงสำหรับนักเรียนที่มาเรียนไม่ถึง 80% (เกณฑ์ มส)
-         * @param {string} roomName ชื่อห้องเรียน
-         * @param {string|null} monthPrefix รูปแบบ "YYYY-MM" หากส่งออกรายเดือน หรือ null หากส่งออกทุกเดือน
-         */
         function buildRoomAttendanceWorksheet(roomName, monthPrefix = null) {
             const roomStudents = getRoomStudents(roomName);
             const checkedDates = getRoomCheckedDates(roomStudents, monthPrefix);
@@ -1865,7 +1881,6 @@
                 periodLabel = `ประจำเดือน${thaiMonthsFull[m - 1]} พ.ศ. ${y + 543} (เช็คชื่อรวม ${checkedDates.length} วัน)`;
             }
 
-            // กำหนดหัวตาราง
             const headers = [
                 'เลขที่',
                 'เลขประจำตัว',
@@ -1884,15 +1899,11 @@
             const totalCols = headers.length;
             const aoa = [];
 
-            // แถวที่ 1: หัวข้อรายงาน (Merge ข้ามคอลัมน์)
             const titleRow = new Array(totalCols).fill('');
             titleRow[0] = `รายงานสรุปการเช็คชื่อ ห้อง ${roomName} • ${periodLabel}`;
             aoa.push(titleRow);
-
-            // แถวที่ 2: หัวตาราง
             aoa.push(headers);
 
-            // สไตล์พื้นฐาน
             const thinBorder = {
                 top: { style: 'thin', color: { rgb: 'CBD5E1' } },
                 bottom: { style: 'thin', color: { rgb: 'CBD5E1' } },
@@ -1920,7 +1931,6 @@
                 border: thinBorder
             };
 
-            // เก็บข้อมูลสรุปแต่ละแถวเพื่อนำมาลงสี
             const rowMetaList = [];
 
             roomStudents.forEach(stu => {
@@ -1934,9 +1944,8 @@
                     return st === 'unchecked' ? '-' : (STATUS_META[st]?.short || '-');
                 });
 
-                // นับตามวันที่ครูเช็คชื่อให้แก่นักเรียนคนนี้
                 const totalChecked = present + late + leave + absent;
-                const attended = present + late; // มาเรียน + มาสาย นับเป็นการเข้าเรียน
+                const attended = present + late;
                 const attendanceRatio = totalChecked > 0 ? (attended / totalChecked) : null;
                 const attendancePercent = attendanceRatio !== null ? (attendanceRatio * 100) : null;
                 const isBelow80 = attendancePercent !== null && attendancePercent < 80;
@@ -1964,18 +1973,14 @@
             });
 
             const ws = XLSX.utils.aoa_to_sheet(aoa);
-
-            // Merge แถวหัวข้อรายงาน (แถวที่ 0)
             ws['!merges'] = [{ s: { r: 0, c: 0 }, e: { r: 0, c: totalCols - 1 } }];
 
-            // ตกแต่งแถวที่ 0 (หัวข้อรายงาน)
             for (let c = 0; c < totalCols; c++) {
                 const addr = XLSX.utils.encode_cell({ r: 0, c });
                 if (!ws[addr]) ws[addr] = { v: '', t: 's' };
                 ws[addr].s = titleStyle;
             }
 
-            // ตกแต่งแถวที่ 1 (หัวตาราง)
             const summaryStartCol = 4 + checkedDates.length;
             for (let c = 0; c < totalCols; c++) {
                 const addr = XLSX.utils.encode_cell({ r: 1, c });
@@ -1984,7 +1989,6 @@
                 }
             }
 
-            // ตกแต่งแถวข้อมูลนักเรียน (เริ่มแถวที่ 2)
             rowMetaList.forEach((meta, idx) => {
                 const r = idx + 2;
                 const isEvenRow = idx % 2 === 1;
@@ -2005,13 +2009,11 @@
                     let isBold = false;
 
                     if (meta.isBelow80) {
-                        // นักเรียนที่มาเรียนไม่ถึง 80% (มส) ทำตัวแดงทั้งแถว และเน้นตัวหนาในคอลัมน์สำคัญ
                         fontColor = 'DC2626';
                         if (isNameCol || isAbsentCountCol || isPercentCol || isEvalCol) {
                             isBold = true;
                         }
                     } else {
-                        // กรณีปกติ ตกแต่งสีสถานะให้อ่านง่าย
                         if (isDateCol) {
                             if (cellVal === 'มา') fontColor = '059669';
                             else if (cellVal === 'สาย') fontColor = 'D97706';
@@ -2041,7 +2043,6 @@
                         border: thinBorder
                     };
 
-                    // จัดรูปแบบตัวเลขร้อยละ (%)
                     if (isPercentCol && typeof cellVal === 'number') {
                         styleObj.numFmt = '0.0%';
                     }
@@ -2050,24 +2051,21 @@
                 }
             });
 
-            // กำหนดความกว้างคอลัมน์ให้อ่านง่ายไม่ถูกตัด
-            const colWidths = [
-                { wch: 7 },  // เลขที่
-                { wch: 14 }, // เลขประจำตัว
-                { wch: 13 }, // ชื่อเล่น
-                { wch: 28 }, // ชื่อ-สกุล
-                ...checkedDates.map(() => ({ wch: 11 })), // คอลัมน์วันที่เช็คชื่อ
-                { wch: 15 }, // เช็คชื่อรวม
-                { wch: 13 }, // มาเรียน
-                { wch: 12 }, // มาสาย
-                { wch: 10 }, // ลา
-                { wch: 13 }, // ขาดเรียน
-                { wch: 19 }, // ร้อยละการมาเรียน (%)
-                { wch: 20 }  // ผลการประเมิน (เกณฑ์ 80%)
+            ws['!cols'] = [
+                { wch: 7 },
+                { wch: 14 },
+                { wch: 13 },
+                { wch: 28 },
+                ...checkedDates.map(() => ({ wch: 11 })),
+                { wch: 15 },
+                { wch: 13 },
+                { wch: 12 },
+                { wch: 10 },
+                { wch: 13 },
+                { wch: 19 },
+                { wch: 20 }
             ];
-            ws['!cols'] = colWidths;
 
-            // กำหนดความสูงของแถว
             ws['!rows'] = [
                 { hpt: 28 },
                 { hpt: 28 },
@@ -2085,12 +2083,12 @@
             const monthCheckedCount = getRoomCheckedDates(roomStudents, monthPrefix).length;
             const allCheckedCount = getRoomCheckedDates(roomStudents, null).length;
 
-            document.getElementById('exportMonthlySubtitle').innerText = `ห้อง ${currentRoom} • เดือน ${m}/${parseInt(y) + 543} (เช็คชื่อ ${monthCheckedCount} วัน)`;
+            document.getElementById('exportMonthlySubtitle').innerText = `ห้อง ${currentRoom} • เดือน ${m}/${parseInt(y, 10) + 543} (เช็คชื่อ ${monthCheckedCount} วัน)`;
             document.getElementById('exportAllMonthsSubtitle').innerText = `ห้อง ${currentRoom} • รวมทั้งหมด ${allCheckedCount} วันที่เช็คชื่อ`;
             document.getElementById('exportAllRoomsSubtitle').innerText = `รวมทั้งหมด ${rooms.length} ห้อง แยกแท็บในไฟล์ Excel เดียว`;
 
             document.getElementById('excelModal').classList.remove('hidden');
-            lucide.createIcons();
+            safeCreateIcons();
         };
 
         window.exportMonthlyExcel = function() {
@@ -2106,13 +2104,13 @@
                 const { ws, checkedCount } = buildRoomAttendanceWorksheet(currentRoom, prefix);
 
                 if (checkedCount === 0) {
-                    showToast(`ยังไม่มีข้อมูลการเช็คชื่อในเดือน ${monthStr}/${parseInt(yearStr) + 543}`);
+                    showToast(`ยังไม่มีข้อมูลการเช็คชื่อในเดือน ${monthStr}/${parseInt(yearStr, 10) + 543}`);
                     return;
                 }
 
                 const wb = XLSX.utils.book_new();
                 const usedNames = new Set();
-                const sheetName = makeUniqueSheetName(`${currentRoom}_${monthStr}-${parseInt(yearStr) + 543}`, usedNames);
+                const sheetName = makeUniqueSheetName(`${currentRoom}_${monthStr}-${parseInt(yearStr, 10) + 543}`, usedNames);
                 XLSX.utils.book_append_sheet(wb, ws, sheetName);
 
                 const safeRoomName = currentRoom.replace(/[\/\\?*\[\]:]/g, '-');
@@ -2204,7 +2202,7 @@
                         if (!rooms.includes(targetRoom)) rooms.push(targetRoom);
 
                         const code = String(row['เลขประจำตัว'] || row['รหัสนักเรียน'] || row['code'] || `IMP-${idx+1}`).trim();
-                        const number = parseInt(row['เลขที่'] || row['number'] || (idx + 1));
+                        const number = parseInt(row['เลขที่'] || row['number'] || (idx + 1), 10);
                         const rawNick = String(row['ชื่อเล่น'] || row['nickname'] || '').trim();
                         const nickname = (rawNick === '-' || rawNick === 'undefined') ? '' : rawNick;
                         const fullName = String(row['ชื่อ-สกุล'] || row['ชื่อ-นามสกุล'] || row['fullName'] || '').trim();
@@ -2265,7 +2263,7 @@
             }
 
             document.getElementById('resetConfirmModal').classList.remove('hidden');
-            lucide.createIcons();
+            safeCreateIcons();
         };
 
         async function clearFirestoreCollection(colRef) {
